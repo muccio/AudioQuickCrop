@@ -1,0 +1,418 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		33143AED0B0C933E10F71C5A /* CropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463C700C67012CB914D84C0D /* CropView.swift */; };
+		6B2E84429BC2F763AC49C155 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8739D17ACD8D287B4F86080 /* AudioEngine.swift */; };
+		9F436A62F37493CFF5B535B2 /* ActionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C96D5F9C35A10358032BE90C /* ActionViewController.swift */; };
+		E14D5BDF5D4A682A8F161535 /* AudioQuickCropExt.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F4A6721FD918FF13BAD40F76 /* AudioQuickCropExt.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FD371E3FF6C2289C4ACC1F34 /* AudioQuickCropApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67E7B3F2640778BA6A738369 /* AudioQuickCropApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5733AF4A380159E12E2192DA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4D0962B743E173000AAA0867 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 15B4EF5992D97D619C9DFAD1;
+			remoteInfo = AudioQuickCropExt;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		ADB07CEB00671FAA5EA3A0FD /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E14D5BDF5D4A682A8F161535 /* AudioQuickCropExt.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1736E604737138E43E55D3EC /* LameBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LameBridge.h; sourceTree = "<group>"; };
+		463C700C67012CB914D84C0D /* CropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropView.swift; sourceTree = "<group>"; };
+		67E7B3F2640778BA6A738369 /* AudioQuickCropApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioQuickCropApp.swift; sourceTree = "<group>"; };
+		C6FC3FAD24CF3535D578EC30 /* AudioQuickCrop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AudioQuickCrop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C96D5F9C35A10358032BE90C /* ActionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionViewController.swift; sourceTree = "<group>"; };
+		F4A6721FD918FF13BAD40F76 /* AudioQuickCropExt.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AudioQuickCropExt.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F8739D17ACD8D287B4F86080 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		272050A4BC4F70DB031A7EDC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C6FC3FAD24CF3535D578EC30 /* AudioQuickCrop.app */,
+				F4A6721FD918FF13BAD40F76 /* AudioQuickCropExt.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3020487A4C4AD91805C0AFBE /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				C96D5F9C35A10358032BE90C /* ActionViewController.swift */,
+				F8739D17ACD8D287B4F86080 /* AudioEngine.swift */,
+				463C700C67012CB914D84C0D /* CropView.swift */,
+				1736E604737138E43E55D3EC /* LameBridge.h */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		BF59BA67A27ECBC38BFF8DE4 /* HostApp */ = {
+			isa = PBXGroup;
+			children = (
+				67E7B3F2640778BA6A738369 /* AudioQuickCropApp.swift */,
+			);
+			path = HostApp;
+			sourceTree = "<group>";
+		};
+		DBC76C9EACD2DFB24443E8CD = {
+			isa = PBXGroup;
+			children = (
+				3020487A4C4AD91805C0AFBE /* Extension */,
+				BF59BA67A27ECBC38BFF8DE4 /* HostApp */,
+				272050A4BC4F70DB031A7EDC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		15B4EF5992D97D619C9DFAD1 /* AudioQuickCropExt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3D85A22C0F2B533A0FF353E /* Build configuration list for PBXNativeTarget "AudioQuickCropExt" */;
+			buildPhases = (
+				7DFF925D59CAEEB1586142B0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AudioQuickCropExt;
+			packageProductDependencies = (
+			);
+			productName = AudioQuickCropExt;
+			productReference = F4A6721FD918FF13BAD40F76 /* AudioQuickCropExt.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		9F2BD85AFC2AC6FE486CEF3C /* AudioQuickCrop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E3B58A10B88E1B7CFDBBF11 /* Build configuration list for PBXNativeTarget "AudioQuickCrop" */;
+			buildPhases = (
+				639E0581F56ED6570754E67A /* Sources */,
+				ADB07CEB00671FAA5EA3A0FD /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B46B6B0A8BC791E6F16C9884 /* PBXTargetDependency */,
+			);
+			name = AudioQuickCrop;
+			packageProductDependencies = (
+			);
+			productName = AudioQuickCrop;
+			productReference = C6FC3FAD24CF3535D578EC30 /* AudioQuickCrop.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4D0962B743E173000AAA0867 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = BE12A79987795B5CAF36DF1F /* Build configuration list for PBXProject "AudioQuickCrop" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DBC76C9EACD2DFB24443E8CD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 272050A4BC4F70DB031A7EDC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9F2BD85AFC2AC6FE486CEF3C /* AudioQuickCrop */,
+				15B4EF5992D97D619C9DFAD1 /* AudioQuickCropExt */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		639E0581F56ED6570754E67A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD371E3FF6C2289C4ACC1F34 /* AudioQuickCropApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7DFF925D59CAEEB1586142B0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F436A62F37493CFF5B535B2 /* ActionViewController.swift in Sources */,
+				6B2E84429BC2F763AC49C155 /* AudioEngine.swift in Sources */,
+				33143AED0B0C933E10F71C5A /* CropView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B46B6B0A8BC791E6F16C9884 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 15B4EF5992D97D619C9DFAD1 /* AudioQuickCropExt */;
+			targetProxy = 5733AF4A380159E12E2192DA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		05423467E7DEA9880427F58F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = HostApp/AudioQuickCrop.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = HostApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.audioquickcrop.app;
+				PRODUCT_NAME = AudioQuickCrop;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		3C1B58EBB53F546B1871C291 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = HostApp/AudioQuickCrop.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = HostApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.audioquickcrop.app;
+				PRODUCT_NAME = AudioQuickCrop;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		44F04A5B096AA17732830149 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		714055E38C7CBDDCCAADDFB4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/AudioQuickCropExt.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					/opt/homebrew/opt/lame/include,
+				);
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					/opt/homebrew/opt/lame/lib/libmp3lame.a,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.audioquickcrop.app.extension;
+				PRODUCT_NAME = AudioQuickCropExt;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = Extension/LameBridge.h;
+			};
+			name = Debug;
+		};
+		E5C009A63A19AD11DBBC2473 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		F8B1D91A3E668B0C7B8822AF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/AudioQuickCropExt.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					/opt/homebrew/opt/lame/include,
+				);
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					/opt/homebrew/opt/lame/lib/libmp3lame.a,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.audioquickcrop.app.extension;
+				PRODUCT_NAME = AudioQuickCropExt;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = Extension/LameBridge.h;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6E3B58A10B88E1B7CFDBBF11 /* Build configuration list for PBXNativeTarget "AudioQuickCrop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C1B58EBB53F546B1871C291 /* Debug */,
+				05423467E7DEA9880427F58F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A3D85A22C0F2B533A0FF353E /* Build configuration list for PBXNativeTarget "AudioQuickCropExt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				714055E38C7CBDDCCAADDFB4 /* Debug */,
+				F8B1D91A3E668B0C7B8822AF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BE12A79987795B5CAF36DF1F /* Build configuration list for PBXProject "AudioQuickCrop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				44F04A5B096AA17732830149 /* Debug */,
+				E5C009A63A19AD11DBBC2473 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4D0962B743E173000AAA0867 /* Project object */;
+}
