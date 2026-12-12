@@ -14,11 +14,16 @@ struct CropView: View {
     @State private var endTime: Double = 0
     @State private var selectedFormat: OutputFormat = .mp3
     @State private var bitrateKbps: Int = 192
+    @State private var sourceSampleRate: Double = 44100
+    @State private var wavSampleRate: Double? = nil
+    @State private var spectrogramSettings = SpectrogramSettings()
+    @State private var showSpectrogramSheet = false
     @State private var isLoading = true
     @State private var isExporting = false
     @State private var errorMessage: String?
 
     private let bitrates = [128, 192, 256, 320]
+    private let wavSampleRates: [Double] = [22050, 44100, 48000, 88200, 96000]
 
     var body: some View {
         VStack(spacing: 12) {
@@ -40,6 +45,12 @@ struct CropView: View {
         }
         .onDisappear {
             player.stop()
+        }
+        .sheet(isPresented: $showSpectrogramSheet) {
+            SpectrogramSettingsView(
+                settings: $spectrogramSettings,
+                nyquistHz: max(1000, sourceSampleRate * 0.5)
+            )
         }
     }
 
@@ -211,6 +222,23 @@ struct CropView: View {
                 .labelsHidden()
                 .frame(width: 98)
                 .disabled(isExporting)
+            } else if selectedFormat.supportsSampleRate {
+                Picker("Sample Rate", selection: $wavSampleRate) {
+                    Text("Orig (\(formatSampleRate(sourceSampleRate)))").tag(Double?.none)
+                    ForEach(wavSampleRates, id: \.self) { rate in
+                        Text(formatSampleRate(rate)).tag(Double?.some(rate))
+                    }
+                }
+                .labelsHidden()
+                .frame(width: 112)
+                .disabled(isExporting)
+            } else if selectedFormat == .png {
+                Button {
+                    showSpectrogramSheet = true
+                } label: {
+                    Label("Properties", systemImage: "slider.horizontal.3")
+                }
+                .disabled(isExporting)
             }
 
             Spacer()
@@ -238,13 +266,15 @@ struct CropView: View {
 
     private func loadAudio() async {
         do {
-            let dur = try AudioEngine.duration(of: sourceURL)
+            let info = try AudioEngine.audioInfo(of: sourceURL)
             let extracted = try await AudioEngine.extractPeaks(url: sourceURL, bins: 200)
-            duration = dur
+            duration = info.duration
+            sourceSampleRate = info.sampleRate > 0 ? info.sampleRate : 44100
+            spectrogramSettings.maxFreq = min(20000, sourceSampleRate * 0.5)
             startTime = 0
-            endTime = dur
+            endTime = info.duration
             peaks = extracted
-            player.configure(url: sourceURL, start: 0, end: dur)
+            player.configure(url: sourceURL, start: 0, end: info.duration)
             isLoading = false
         } catch {
             errorMessage = error.localizedDescription
@@ -259,7 +289,8 @@ struct CropView: View {
 
         let panel = NSSavePanel()
         let baseName = sourceURL.deletingPathExtension().lastPathComponent
-        panel.nameFieldStringValue = "\(baseName)_crop.\(selectedFormat.fileExtension)"
+        let suffix = selectedFormat == .png ? "_sonogram" : "_crop"
+        panel.nameFieldStringValue = "\(baseName)\(suffix).\(selectedFormat.fileExtension)"
         panel.allowedContentTypes = [selectedFormat.utType]
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false
@@ -279,6 +310,8 @@ struct CropView: View {
         let e = endTime
         let fmt = selectedFormat
         let kbps = bitrateKbps
+        let sr = wavSampleRate
+        let spec = spectrogramSettings
 
         do {
             let scoped = dstURL.startAccessingSecurityScopedResource()
@@ -291,7 +324,9 @@ struct CropView: View {
                 start: s,
                 end: e,
                 format: fmt,
-                bitrateKbps: kbps
+                bitrateKbps: kbps,
+                wavSampleRate: sr,
+                spectrogram: spec
             )
             isExporting = false
             onComplete()
@@ -301,6 +336,14 @@ struct CropView: View {
         }
     }
 
+    private func formatSampleRate(_ rate: Double) -> String {
+        let khz = rate / 1000.0
+        if abs(khz.rounded() - khz) < 0.01 {
+            return "\(Int(khz.rounded())) kHz"
+        }
+        return String(format: "%.2f kHz", khz).replacingOccurrences(of: "0 kHz", with: " kHz")
+    }
+
     private func formatTime(_ seconds: Double) -> String {
         let clamped = max(0, seconds)
         let totalTenths = Int((clamped * 10).rounded())
@@ -308,5 +351,146 @@ struct CropView: View {
         let secs = (totalTenths % 600) / 10
         let tenths = totalTenths % 10
         return String(format: "%02d:%02d.%d", mins, secs, tenths)
+    }
+}
+
+private struct SpectrogramSettingsView: View {
+    @Binding var settings: SpectrogramSettings
+    let nyquistHz: Double
+    @Environment(\.dismiss) private var dismiss
+
+    private let resolutions: [(String, Int, Int)] = [
+        ("1200 × 400", 1200, 400),
+        ("1920 × 600", 1920, 600),
+        ("2400 × 800", 2400, 800),
+        ("3840 × 1080", 3840, 1080)
+    ]
+    private let fftSizes = [512, 1024, 2048, 4096]
+    private let dbRanges: [Double] = [60, 80, 100, 120]
+
+    private var resolutionIndex: Binding<Int> {
+        Binding(
+            get: {
+                resolutions.firstIndex(where: { $0.1 == settings.width && $0.2 == settings.height }) ?? 1
+            },
+            set: { idx in
+                settings.width = resolutions[idx].1
+                settings.height = resolutions[idx].2
+            }
+        )
+    }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            HStack {
+                Label("Sonogram Properties", systemImage: "waveform.path.ecg")
+                    .font(.headline)
+                Spacer()
+                Toggle("Axes & Labels", isOn: $settings.showAxes)
+                    .toggleStyle(.checkbox)
+            }
+
+            Divider()
+
+            Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 10) {
+                GridRow {
+                    Text("Resolution")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Picker("", selection: resolutionIndex) {
+                        ForEach(resolutions.indices, id: \.self) { i in
+                            Text(resolutions[i].0).tag(i)
+                        }
+                    }
+                    .labelsHidden()
+
+                    Text("Color Map")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Picker("", selection: $settings.colorMap) {
+                        ForEach(SpectrogramColorMap.allCases) { map in
+                            Text(map.rawValue).tag(map)
+                        }
+                    }
+                    .labelsHidden()
+                }
+
+                GridRow {
+                    Text("FFT Size")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Picker("", selection: $settings.fftSize) {
+                        ForEach(fftSizes, id: \.self) { size in
+                            Text("\(size)").tag(size)
+                        }
+                    }
+                    .labelsHidden()
+
+                    Text("Window")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Picker("", selection: $settings.windowType) {
+                        ForEach(SpectrogramWindow.allCases) { win in
+                            Text(win.rawValue).tag(win)
+                        }
+                    }
+                    .labelsHidden()
+                }
+
+                GridRow {
+                    Text("Freq Scale")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Picker("", selection: $settings.freqScale) {
+                        ForEach(SpectrogramScale.allCases) { scale in
+                            Text(scale.rawValue).tag(scale)
+                        }
+                    }
+                    .labelsHidden()
+
+                    Text("Dynamic Range")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Picker("", selection: $settings.dynamicRangeDb) {
+                        ForEach(dbRanges, id: \.self) { db in
+                            Text("\(Int(db)) dB").tag(db)
+                        }
+                    }
+                    .labelsHidden()
+                }
+
+                GridRow {
+                    Text("Min Freq (Hz)")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    TextField("20", value: $settings.minFreq, format: .number)
+                        .textFieldStyle(.roundedBorder)
+
+                    Text("Max Freq (Hz)")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    TextField("20000", value: $settings.maxFreq, format: .number)
+                        .textFieldStyle(.roundedBorder)
+                }
+            }
+
+            Divider()
+
+            HStack {
+                Button("Reset") {
+                    settings = SpectrogramSettings(maxFreq: min(20000, nyquistHz))
+                }
+                Spacer()
+                Button("Done") {
+                    settings.minFreq = max(10, min(settings.minFreq, nyquistHz * 0.8))
+                    settings.maxFreq = max(settings.minFreq + 50, min(settings.maxFreq, nyquistHz))
+                    dismiss()
+                }
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(16)
+        .frame(width: 470, height: 244)
     }
 }
